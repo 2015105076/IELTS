@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(pip install *)",
+      "Bash(python3 *)",
+      "Bash(npm install *)",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"const d = require\\('./data.json'\\); console.log\\('Key dates:'\\); d.keyDates.forEach\\(k => console.log\\(' ', k.event, '->', k.date\\)\\); console.log\\('First daily:', d.dailyTracker[0].date\\); console.log\\('Last daily:', d.dailyTracker[d.dailyTracker.length-1].date\\);\")",
+      "Bash(start *)",
+      "Bash(node --check -e ' *)",
+      "Bash(node --check _check.js)",
+      "Bash(rm _check.js)",
+      "Bash(sed -n '195,210p' _check.js)",
+      "Bash(rm -f _check.js)"
+    ]
+  }
+}

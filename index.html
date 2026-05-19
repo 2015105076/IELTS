@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 学习计划 — 香港博士申请 2026</title>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg-deep: #0a0e17;
+  --bg-card: rgba(16, 20, 30, 0.85);
+  --bg-card-hover: rgba(22, 28, 42, 0.9);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-border-hover: rgba(255,255,255,0.18);
+  --text: #e0e4ec;
+  --text-secondary: #8892a4;
+  --text-muted: #5a6274;
+  --phase-foundation: #4ade80;
+  --phase-intensive: #60a5fa;
+  --phase-sprint: #fb923c;
+  --phase-final: #c084fc;
+  --primary: #3b82f6;
+  --primary-glow: rgba(59,130,246,0.4);
+  --danger: #f87171;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== Particle Canvas ===== */
+#particleCanvas {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== Header ===== */
+.header {
+  background: linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.95) 50%, rgba(15,23,42,0.95) 100%);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #fff;
+  padding: 20px 24px 14px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header h1 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: headerGlow 3s ease-in-out infinite;
+}
+@keyframes headerGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+.header p { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* ===== Tab Nav ===== */
+.tab-nav {
+  display: flex;
+  background: rgba(16,20,30,0.9);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow-x: auto;
+  position: sticky;
+  top: 84px;
+  z-index: 99;
+  -webkit-overflow-scrolling: touch;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 12px;
+}
+.tab-nav button {
+  flex: 0 0 auto;
+  padding: 12px 18px;
+  border: none;
+  background: transparent;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  font-family: inherit;
+  position: relative;
+}
+.tab-nav button::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 20%; right: 20%;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.tab-nav button:hover { color: #c8d2e0; }
+.tab-nav button.active { color: #fff; }
+.tab-nav button.active::after { transform: scaleX(1); left: 15%; right: 15%; }
+
+/* ===== Main Content ===== */
+.main {
+  position: relative;
+  z-index: 1;
+  padding: 20px 24px;
+  display: grid;
+  gap: 20px;
+}
+.tab-content {
+  display: none;
+  animation: fadeSlideIn 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.tab-content.active { display: block; }
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Cards (Glassmorphism) ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 4px 24px rgba(59,130,246,0.08);
+}
+.card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card h3 { font-size: 0.9rem; margin-bottom: 8px; color: var(--text-secondary); }
+
+/* ===== Dashboard ===== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (min-width: 1200px) {
+  .dashboard-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+.score-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.score-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.score-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.score-card:hover::before { opacity: 0.15; }
+.score-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 8px 32px rgba(59,130,246,0.2); }
+.score-card .subject { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+.score-card .target {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 6px 0;
+  background: linear-gradient(135deg, #60a5fa, #93c5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: scorePulse 2.5s ease-in-out infinite;
+}
+@keyframes scorePulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.3); }
+}
+.score-card .range { font-size: 0.72rem; color: var(--text-muted); }
+.score-card.current { border-color: rgba(248,113,113,0.3); }
+.score-card.current .target { background: linear-gradient(135deg, #f87171, #fca5a5); -webkit-background-clip: text; background-clip: text; }
+.score-card.overall { grid-column: 1 / -1; }
+.score-card.overall .target { font-size: 2.5rem; }
+
+.phase-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.phase-chip {
+  padding: 16px;
+  border-radius: var(--radius);
+  color: #fff;
+  font-size: 0.82rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+.phase-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.phase-chip.foundation { background: linear-gradient(135deg, #166534, #22c55e); }
+.phase-chip.intensive { background: linear-gradient(135deg, #1e3a5f, #3b82f6); }
+.phase-chip.sprint { background: linear-gradient(135deg, #7c2d12, #f97316); }
+.phase-chip.final { background: linear-gradient(135deg, #581c87, #a855f7); }
+.phase-chip .phase-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.phase-chip .phase-date { opacity: 0.8; font-size: 0.78rem; margin: 4px 0; }
+.phase-chip .phase-focus { font-size: 0.76rem; opacity: 0.85; margin-top: 4px; }
+.phase-chip .phase-progress {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  background: rgba(255,255,255,0.15);
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.progress-bar {
+  height: 10px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 5px;
+  margin: 10px 0;
+  overflow: hidden;
+  position: relative;
+}
+.progress-bar .fill {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stat-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: center;
+}
+.stat-item .stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #60a5fa;
+}
+.stat-item .stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ===== Weekly Plan ===== */
+.phase-section { margin-bottom: 20px; }
+.phase-header {
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+.phase-header:hover { filter: brightness(1.1); }
+.phase-header .toggle-icon { transition: transform 0.3s; font-size: 0.8rem; }
+.phase-header.foundation { background: linear-gradient(135deg, #166534, #22c55e); }
+.phase-header.intensive { background: linear-gradient(135deg, #1e3a5f, #3b82f6); }
+.phase-header.sprint { background: linear-gradient(135deg, #7c2d12, #f97316); }
+.phase-header.final { background: linear-gradient(135deg, #581c87, #a855f7); }
+
+.week-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin: 8px 0;
+  transition: all 0.3s;
+}
+.week-card:hover { border-color: var(--glass-border-hover); background: var(--bg-card-hover); }
+.week-card .week-label { font-weight: 600; color: var(--primary); margin-bottom: 4px; font-size: 0.9rem; }
+.week-card .week-dates { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+.week-card .task-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.week-card .task-item {
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.week-card .task-item .skill { font-weight: 600; color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.3px; }
+.week-card .mock-exam {
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: rgba(251,146,60,0.1);
+  border: 1px solid rgba(251,146,60,0.2);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: var(--phase-sprint);
+}
+
+/* ===== Daily Tracker ===== */
+.day-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.day-nav button {
+  padding: 7px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  transition: all 0.3s;
+}
+.day-nav button:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: var(--glass-border-hover); }
+.day-nav .current-date { font-weight: 600; min-width: 160px; text-align: center; color: #fff; font-size: 0.95rem; }
+.day-nav .today-btn { background: var(--primary); color: #fff; border-color: var(--primary); }
+.day-nav .today-btn:hover { background: #2563eb; box-shadow: 0 0 16px var(--primary-glow); }
+
+.day-meta { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.day-meta span { padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; }
+.day-meta .phase-badge.foundation { background: rgba(74,222,128,0.15); color: var(--phase-foundation); border: 1px solid rgba(74,222,128,0.2); }
+.day-meta .phase-badge.intensive { background: rgba(96,165,250,0.15); color: var(--phase-intensive); border: 1px solid rgba(96,165,250,0.2); }
+.day-meta .phase-badge.sprint { background: rgba(251,146,60,0.15); color: var(--phase-sprint); border: 1px solid rgba(251,146,60,0.2); }
+.day-meta .phase-badge.final { background: rgba(192,132,252,0.15); color: var(--phase-final); border: 1px solid rgba(192,132,252,0.2); }
+.day-meta .week-badge { background: rgba(255,255,255,0.04); color: var(--text-secondary); border: 1px solid var(--glass-border); }
+
+.task-checklist { margin: 12px 0; }
+.task-checklist .task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  background: rgba(255,255,255,0.02);
+  transition: all 0.3s;
+}
+.task-checklist .task-row:hover { background: rgba(255,255,255,0.04); border-color: var(--glass-border-hover); }
+.task-row .skill-icon { font-size: 1.2rem; width: 30px; text-align: center; }
+.task-row .task-info { flex: 1; min-width: 0; }
+.task-row .task-info .task-label { font-size: 0.82rem; font-weight: 600; color: #c8d2e0; }
+.task-row .task-info .task-desc { font-size: 0.74rem; color: var(--text-muted); }
+.task-row input[type="number"] {
+  width: 54px;
+  padding: 5px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  text-align: center;
+  font-family: inherit;
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  transition: all 0.3s;
+}
+.task-row input[type="number"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 8px var(--primary-glow); }
+.task-row .min-label { font-size: 0.7rem; color: var(--text-muted); }
+
+/* Task checkbox */
+.task-check {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--phase-foundation);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.task-row.checked { background: rgba(34,197,94,0.06); border-color: rgba(34,197,94,0.2); }
+.task-row.checked .task-label { color: var(--phase-foundation); }
+
+.day-total { text-align: right; font-weight: 600; padding: 10px 0; font-size: 0.9rem; color: var(--text-secondary); }
+.day-total .total-min { font-size: 1.3rem; color: #60a5fa; }
+
+.save-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.save-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+.save-btn:hover::after { transform: translateX(100%); }
+.save-btn:hover { box-shadow: 0 4px 20px var(--primary-glow); transform: translateY(-1px); }
+.save-btn.done { background: linear-gradient(135deg, #15803d, #22c55e); }
+.save-btn.done:hover { box-shadow: 0 4px 20px rgba(34,197,94,0.4); }
+
+.note-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  margin-top: 8px;
+  resize: vertical;
+  min-height: 44px;
+  background: rgba(255,255,255,0.03);
+  color: #c8d2e0;
+  transition: all 0.3s;
+}
+.note-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 8px var(--primary-glow); }
+
+/* ===== GitHub-style Heatmap (Dark) ===== */
+.github-heatmap {
+  --cell-size: 14px;
+  --cell-gap: 3px;
+  --cell-radius: 2px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.heatmap-months {
+  display: flex;
+  margin-left: 30px;
+  margin-bottom: 2px;
+  height: 18px;
+  position: relative;
+}
+.heatmap-months span {
+  position: absolute;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.heatmap-body { display: flex; gap: 0; }
+.heatmap-day-labels {
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell-size));
+  gap: var(--cell-gap);
+  margin-right: 6px;
+}
+.heatmap-day-labels span {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: var(--cell-size);
+  text-align: right;
+  width: 22px;
+  display: block;
+}
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), var(--cell-size));
+  grid-template-rows: repeat(7, var(--cell-size));
+  gap: var(--cell-gap);
+}
+.heatmap-cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border-radius: var(--cell-radius);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+}
+.heatmap-cell:hover { transform: scale(1.5); z-index: 2; box-shadow: 0 0 8px rgba(255,255,255,0.15); }
+.heatmap-cell.done-0 { background: rgba(255,255,255,0.04); }
+.heatmap-cell.done-1 { background: #0e4429; }
+.heatmap-cell.done-2 { background: #006d32; }
+.heatmap-cell.done-3 { background: #26a641; }
+.heatmap-cell.today { outline: 2px solid var(--primary); outline-offset: 1px; border-radius: 3px; }
+.heatmap-cell[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  line-height: 1.4;
+  border: 1px solid var(--glass-border);
+}
+.heatmap-legend {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  margin-left: 30px;
+}
+.heatmap-legend span {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border-radius: var(--cell-radius);
+  display: inline-block;
+}
+
+/* ===== Floating Today Panel ===== */
+.float-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  z-index: 200;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.4);
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.float-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(59,130,246,0.6);
+}
+.float-toggle.pulse {
+  animation: floatPulse 2s ease-in-out infinite;
+}
+@keyframes floatPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(59,130,246,0.4); }
+  50% { box-shadow: 0 4px 32px rgba(139,92,246,0.7), 0 0 0 8px rgba(59,130,246,0.15); }
+}
+
+.float-panel {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  width: 340px;
+  max-width: calc(100vw - 48px);
+  max-height: 70vh;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  z-index: 199;
+  overflow-y: auto;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  transform-origin: bottom right;
+}
+.float-panel.hidden {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  visibility: hidden;
+}
+.float-panel-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 1;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.float-panel-header h3 {
+  font-size: 0.9rem;
+  color: #fff;
+  margin: 0;
+}
+.float-panel-close {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.float-panel-close:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.float-panel-body { padding: 12px 16px 16px; }
+.float-panel-body .fp-status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-align: center;
+}
+.fp-status.done { background: rgba(34,197,94,0.1); color: var(--phase-foundation); border: 1px solid rgba(34,197,94,0.2); }
+.fp-status.pending { background: rgba(251,146,60,0.1); color: var(--phase-sprint); border: 1px solid rgba(251,146,60,0.2); }
+.float-panel-body .fp-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.8rem;
+}
+.fp-task .fp-icon { font-size: 0.9rem; width: 22px; text-align: center; flex-shrink: 0; }
+.fp-task .fp-info { flex: 1; min-width: 0; }
+.fp-task .fp-info .fp-label { font-weight: 600; color: #c8d2e0; font-size: 0.76rem; }
+.fp-task .fp-info .fp-desc { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-task .fp-min { font-weight: 600; color: var(--text-muted); font-size: 0.75rem; flex-shrink: 0; }
+.fp-task .fp-min.done-min { color: var(--phase-foundation); }
+.fp-task.checked { background: rgba(34,197,94,0.06); border-color: rgba(34,197,94,0.15); }
+.fp-task .fp-label.done-min { color: var(--phase-foundation); }
+.float-panel-body .fp-total {
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
+  margin-top: 8px;
+}
+.fp-total strong { color: #60a5fa; font-size: 1rem; }
+.float-panel-body .fp-goto {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.04);
+  color: var(--primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.78rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+.fp-goto:hover { background: rgba(59,130,246,0.1); border-color: var(--primary); }
+
+/* ===== Mock Tests ===== */
+.mock-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.mock-table th, .mock-table td { padding: 10px 12px; border-bottom: 1px solid var(--glass-border); text-align: left; }
+.mock-table th { background: rgba(255,255,255,0.03); font-weight: 600; white-space: nowrap; color: var(--text-secondary); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3px; }
+.mock-table input {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  background: rgba(255,255,255,0.03);
+  color: #c8d2e0;
+  transition: all 0.3s;
+}
+.mock-table input:focus { outline: none; border-color: var(--primary); }
+.mock-table .score-cell { font-weight: 600; text-align: center; color: #60a5fa; }
+.score-ref {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 14px;
+  padding: 12px;
+  background: rgba(255,255,255,0.02);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+}
+.score-ref strong { color: var(--text-secondary); }
+.score-ref table { border-collapse: collapse; margin-top: 6px; width: 100%; max-width: 450px; }
+.score-ref td, .score-ref th { padding: 5px 10px; border: 1px solid var(--glass-border); text-align: center; color: var(--text-secondary); }
+.score-ref th { background: rgba(255,255,255,0.03); color: var(--text-muted); font-size: 0.7rem; }
+.add-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 10px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.add-btn:hover { box-shadow: 0 4px 16px var(--primary-glow); transform: translateY(-1px); }
+.delete-btn { background: none; border: 1px solid transparent; color: var(--danger); cursor: pointer; font-size: 1.1rem; padding: 2px 6px; border-radius: 4px; transition: all 0.2s; }
+.delete-btn:hover { background: rgba(248,113,113,0.1); border-color: rgba(248,113,113,0.2); }
+
+/* ===== Materials ===== */
+.material-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.material-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 16px;
+  transition: all 0.3s;
+}
+.material-card:hover { border-color: var(--glass-border-hover); background: var(--bg-card-hover); transform: translateY(-2px); }
+.material-card .mat-category { font-size: 0.68rem; text-transform: uppercase; color: var(--primary); font-weight: 600; letter-spacing: 0.5px; }
+.material-card .mat-topic { font-size: 0.92rem; font-weight: 600; margin: 4px 0; color: #f1f5f9; }
+.material-card .mat-content { font-size: 0.8rem; color: var(--text-secondary); margin: 6px 0; }
+.material-card .mat-keywords { font-size: 0.74rem; color: var(--phase-sprint); margin: 6px 0; }
+.material-card .mat-scenario { font-size: 0.74rem; color: var(--text-muted); }
+.material-card .mat-notes { font-size: 0.74rem; color: var(--text-muted); font-style: italic; margin-top: 4px; }
+.mastery-toggle { display: inline-flex; gap: 6px; margin-top: 10px; }
+.mastery-toggle button {
+  padding: 4px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-family: inherit;
+  transition: all 0.3s;
+}
+.mastery-toggle button:hover { border-color: var(--glass-border-hover); color: #c8d2e0; }
+.mastery-toggle button.active-foundation { background: rgba(74,222,128,0.15); border-color: rgba(74,222,128,0.3); color: var(--phase-foundation); }
+.mastery-toggle button.active-intensive { background: rgba(96,165,250,0.15); border-color: rgba(96,165,250,0.3); color: var(--phase-intensive); }
+.mastery-toggle button.active-mastered { background: rgba(192,132,252,0.15); border-color: rgba(192,132,252,0.3); color: var(--phase-final); }
+
+/* ===== Resources ===== */
+.resource-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.resource-table th, .resource-table td { padding: 12px; border-bottom: 1px solid var(--glass-border); text-align: left; vertical-align: top; }
+.resource-table th { background: rgba(255,255,255,0.03); font-weight: 600; white-space: nowrap; color: var(--text-secondary); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3px; }
+.resource-table td { font-size: 0.8rem; color: var(--text-secondary); }
+.resource-table td strong { color: #e0e4ec; }
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { height: 6px; width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .score-cards { grid-template-columns: repeat(5, 1fr); }
+  .score-card .target { font-size: 1.4rem; }
+  .phase-timeline { grid-template-columns: repeat(2, 1fr); }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .header h1 { font-size: 1.1rem; }
+  .main { padding: 12px; }
+  .tab-nav button { padding: 10px 12px; font-size: 0.76rem; }
+  .score-cards { grid-template-columns: repeat(2, 1fr); }
+  .score-card .target { font-size: 1.5rem; }
+  .phase-timeline { grid-template-columns: 1fr; }
+  .week-card .task-grid { grid-template-columns: 1fr; }
+  .mock-table { font-size: 0.7rem; }
+  .mock-table th, .mock-table td { padding: 6px 4px; }
+  .material-cards { grid-template-columns: 1fr; }
+  .day-nav { gap: 4px; }
+  .day-nav button { padding: 5px 10px; font-size: 0.74rem; }
+  .day-nav .current-date { min-width: 120px; font-size: 0.82rem; }
+  .card { padding: 14px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<div class="header">
+  <h1>📚 IELTS 学习计划 — 香港博士申请</h1>
+  <p>目标总分 6.5 | 单项 ≥ 6.0 | 冲刺 7.0 | 2026.05 – 2026.10</p>
+</div>
+
+<div class="tab-nav" id="tabNav">
+  <button data-tab="dashboard" class="active">📊 总览</button>
+  <button data-tab="weekly">📅 周计划</button>
+  <button data-tab="daily">✅ 每日打卡</button>
+  <button data-tab="mock">📝 模考记录</button>
+  <button data-tab="materials">💡 素材库</button>
+  <button data-tab="resources">📖 资料</button>
+</div>
+
+<div class="main">
+
+  <!-- ==================== Dashboard ==================== -->
+  <div class="tab-content active" id="tab-dashboard">
+    <div class="card">
+      <h2>🎯 目标分数</h2>
+      <div class="score-cards" id="scoreCards"></div>
+    </div>
+
+    <div class="card">
+      <h2>📈 学习进度</h2>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+        <label style="font-size:0.8rem;color:var(--text-muted);white-space:nowrap;">📅 计划开始日期</label>
+        <input type="date" id="planStartInput" style="padding:6px 10px;border:1px solid var(--glass-border);border-radius:6px;background:rgba(255,255,255,0.04);color:#fff;font-family:inherit;font-size:0.82rem;cursor:pointer;">
+        <button onclick="onPlanStartChange(document.getElementById('planStartInput').value)" style="padding:6px 14px;border:1px solid var(--primary);border-radius:6px;background:var(--primary);color:#fff;cursor:pointer;font-family:inherit;font-size:0.8rem;font-weight:600;transition:all 0.2s;">确定开始时间</button>
+        <span style="font-size:0.72rem;color:var(--text-muted);" id="planEndHint"></span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-value" id="statTotalDays">166</div><div class="stat-label">总计划天数</div></div>
+        <div class="stat-item"><div class="stat-value" id="statDoneDays">0</div><div class="stat-label">已完成天数</div></div>
+        <div class="stat-item"><div class="stat-value" id="statRate">0%</div><div class="stat-label">完成率</div></div>
+        <div class="stat-item"><div class="stat-value" id="statDaysToExam">62</div><div class="stat-label">距首考天数</div></div>
+      </div>
+      <div class="progress-bar"><div class="fill" id="overallProgress" style="width:0%"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>⏱️ 学习阶段</h2>
+      <div class="phase-timeline" id="phaseTimeline"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Weekly Plan ==================== -->
+  <div class="tab-content" id="tab-weekly">
+    <div id="weeklyPlanContainer"></div>
+  </div>
+
+  <!-- ==================== Daily Tracker ==================== -->
+  <div class="tab-content" id="tab-daily">
+    <div class="card">
+      <h2>📊 打卡热力图</h2>
+      <div class="github-heatmap">
+        <div class="heatmap-months" id="heatmapMonths"></div>
+        <div class="heatmap-body">
+          <div class="heatmap-day-labels" id="heatmapDayLabels"></div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+        <div class="heatmap-legend">
+          0 <span style="background:rgba(255,255,255,0.04)"></span> <span style="background:#0e4429"></span> <span style="background:#006d32"></span> <span style="background:#26a641"></span> 5项
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-nav">
+        <button onclick="changeDay(-1)">◀ 前一天</button>
+        <button onclick="changeDay(-7)">◀◀ 前一周</button>
+        <span class="current-date" id="currentDateLabel"></span>
+        <button onclick="changeDay(7)">后一周 ▶▶</button>
+        <button onclick="changeDay(1)">后一天 ▶</button>
+        <button class="today-btn" onclick="goToToday()">今天</button>
+      </div>
+      <div class="day-detail" id="dayDetail"></div>
+      <button class="save-btn" id="saveDayBtn" onclick="saveDayLog()">💾 保存打卡</button>
+    </div>
+  </div>
+
+  <!-- ==================== Mock Tests ==================== -->
+  <div class="tab-content" id="tab-mock">
+    <div class="card">
+      <h2>📝 模考成绩记录</h2>
+      <div style="overflow-x:auto;">
+        <table class="mock-table" id="mockTable">
+          <thead>
+            <tr>
+              <th>日期</th><th>资料/卷号</th>
+              <th>听力正确</th><th>听力分</th>
+              <th>阅读正确</th><th>阅读分</th>
+              <th>写作T1</th><th>写作T2</th>
+              <th>口语</th><th>总分估算</th>
+              <th>主要问题</th><th>下一步</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="mockTableBody"></tbody>
+        </table>
+      </div>
+      <button class="add-btn" onclick="addMockTest()">+ 添加模考记录</button>
+      <div class="score-ref">
+        <strong>📊 听力/阅读正确数 ↔ 分数换算</strong>
+        <div id="scoreConversionTable"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Materials ==================== -->
+  <div class="tab-content" id="tab-materials">
+    <div class="card">
+      <h2>💡 写作 & 口语素材库</h2>
+      <div class="material-cards" id="materialCards"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Resources ==================== -->
+  <div class="tab-content" id="tab-resources">
+    <div class="card">
+      <h2>📖 学习资料与使用说明</h2>
+      <div style="overflow-x:auto;">
+        <table class="resource-table">
+          <thead>
+            <tr><th>模块</th><th>推荐资料/做法</th><th>频率</th><th>记录位置</th><th>注意事项</th><th>完成标准</th></tr>
+          </thead>
+          <tbody id="resourceTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== PLAN DATE MANAGEMENT ====================
+var ORIGINAL_START = '2026-05-19';
+var ORIGINAL_END = '2026-10-31';
+var ORIGINAL_FIRST_EXAM = '2026-07-20';
+
+function getPlanStartDate() {
+  return loadFromStorage('ielts_plan_start', ORIGINAL_START);
+}
+function setPlanStartDate(dateStr) {
+  saveToStorage('ielts_plan_start', dateStr);
+  // Regenerate date-dependent data
+  EMBEDDED_DATA.dailyTracker = generateDailyTracker(dateStr);
+  EMBEDDED_DATA.weeklyPlans = generateWeeklyPlans(dateStr);
+  EMBEDDED_DATA.keyDates = generateKeyDates(dateStr);
+  // Update UI
+  document.getElementById('planStartInput').value = dateStr;
+  updatePlanEndHint(dateStr);
+  renderDashboard();
+  renderHeatmap();
+  renderWeeklyPlan();
+  renderFloatPanel();
+  selectDay(getToday());
+}
+function shiftDate(originalDateStr) {
+  var startDate = getPlanStartDate();
+  if (startDate === ORIGINAL_START) return originalDateStr;
+  var origStart = new Date(ORIGINAL_START + 'T00:00:00');
+  var origDate = new Date(originalDateStr + 'T00:00:00');
+  var newStart = new Date(startDate + 'T00:00:00');
+  var offset = Math.round((newStart - origStart) / 86400000);
+  var shifted = new Date(origDate);
+  shifted.setDate(shifted.getDate() + offset);
+  return shifted.toISOString().split('T')[0];
+}
+function updatePlanEndHint(startDateStr) {
+  var s = new Date(startDateStr + 'T00:00:00');
+  var e = new Date(ORIGINAL_END + 'T00:00:00');
+  var origS = new Date(ORIGINAL_START + 'T00:00:00');
+  var offset = Math.round((s - origS) / 86400000);
+  var endDate = new Date(e);
+  endDate.setDate(endDate.getDate() + offset);
+  var hint = document.getElementById('planEndHint');
+  if (hint) hint.textContent = '→ 结束日期: ' + endDate.toISOString().split('T')[0];
+}
+
+// ==================== EMBEDDED DATA ====================
+var EMBEDDED_DATA = {
+  // keyDates, weeklyPlans, dailyTracker are generated dynamically below
+  "targets": [
+    {"subject":"Listening","minScore":6,"idealScore":6.5,"currentScore":null,"gap":6.5},
+    {"subject":"Reading","minScore":6.5,"idealScore":7,"currentScore":null,"gap":7},
+    {"subject":"Writing","minScore":6,"idealScore":6.5,"currentScore":null,"gap":6.5},
+    {"subject":"Speaking","minScore":6,"idealScore":6.5,"currentScore":null,"gap":6.5},
+    {"subject":"Overall","minScore":6.5,"idealScore":7,"currentScore":null,"gap":7}
+  ],
+  "phases": [
+    {"name":"基础补强期","timeRange":"5/19–6/15","focus":"题型、单词、精听、作文框架","action":"先建立方法，不急刷题","completion":0},
+    {"name":"真题强化期","timeRange":"6/16–7/31","focus":"剑桥真题、限时训练、7月首考","action":"7月一定先考一次","completion":0},
+    {"name":"提分冲刺期","timeRange":"8/1–9/15","focus":"补短板、听力写作、9月二考","action":"根据首考成绩调整","completion":0},
+    {"name":"最终稳定期","timeRange":"9/16–10/31","focus":"模考稳定、补单项、最终出分","action":"10月底前结束考试","completion":0}
+  ],
+  "weeklyPlans": [
+    {"week":"第1周","startDate":"2026-05-19","endDate":"2026-05-25","phase":"基础补强期","coreTask":"熟悉题型；听力精听；阅读定位；建立作文与口语基础框架","listening":"每天30–40分钟精听；语料库拼写；Section 1/2","reading":"每天1篇阅读；练定位和同义替换","writing":"Task 1/2结构；每周1篇大作文","speaking":"Part 1 高频题；每天录音10分钟","mockExam":"","completionRate":1},
+    {"week":"第2周","startDate":"2026-05-26","endDate":"2026-06-01","phase":"基础补强期","coreTask":"熟悉题型；听力精听；阅读定位；建立作文与口语基础框架","listening":"每天30–40分钟精听；语料库拼写；Section 1/2","reading":"每天1篇阅读；练定位和同义替换","writing":"Task 1/2结构；每周1篇大作文","speaking":"Part 1 高频题；每天录音10分钟","mockExam":"","completionRate":1},
+    {"week":"第3周","startDate":"2026-06-02","endDate":"2026-06-08","phase":"基础补强期","coreTask":"熟悉题型；听力精听；阅读定位；建立作文与口语基础框架","listening":"每天30–40分钟精听；语料库拼写；Section 1/2","reading":"每天1篇阅读；练定位和同义替换","writing":"Task 1/2结构；每周1篇大作文","speaking":"Part 1 高频题；每天录音10分钟","mockExam":"","completionRate":1},
+    {"week":"第4周","startDate":"2026-06-09","endDate":"2026-06-15","phase":"基础补强期","coreTask":"熟悉题型；听力精听；阅读定位；建立作文与口语基础框架","listening":"每天30–40分钟精听；语料库拼写；Section 1/2","reading":"每天1篇阅读；练定位和同义替换","writing":"Task 1/2结构；每周1篇大作文","speaking":"Part 1 高频题；每天录音10分钟","mockExam":"","completionRate":1},
+    {"week":"第5周","startDate":"2026-06-16","endDate":"2026-06-22","phase":"真题强化期","coreTask":"剑桥真题训练；限时做题；整理错题；准备7月首考","listening":"每周2–3套听力；错题句精听+跟读","reading":"每周6–8篇；开始60分钟限时","writing":"每周2篇Task2 + 1篇Task1","speaking":"Part 2 素材库；每周5个话题","mockExam":"半套诊断模考","completionRate":1},
+    {"week":"第6周","startDate":"2026-06-23","endDate":"2026-06-29","phase":"真题强化期","coreTask":"剑桥真题训练；限时做题；整理错题；准备7月首考","listening":"每周2–3套听力；错题句精听+跟读","reading":"每周6–8篇；开始60分钟限时","writing":"每周2篇Task2 + 1篇Task1","speaking":"Part 2 素材库；每周5个话题","mockExam":"","completionRate":1},
+    {"week":"第7周","startDate":"2026-06-30","endDate":"2026-07-06","phase":"真题强化期","coreTask":"剑桥真题训练；限时做题；整理错题；准备7月首考","listening":"每周2–3套听力；错题句精听+跟读","reading":"每周6–8篇；开始60分钟限时","writing":"每周2篇Task2 + 1篇Task1","speaking":"Part 2 素材库；每周5个话题","mockExam":"","completionRate":1},
+    {"week":"第8周","startDate":"2026-07-07","endDate":"2026-07-13","phase":"真题强化期","coreTask":"剑桥真题训练；限时做题；整理错题；准备7月首考","listening":"每周2–3套听力；错题句精听+跟读","reading":"每周6–8篇；开始60分钟限时","writing":"每周2篇Task2 + 1篇Task1","speaking":"Part 2 素材库；每周5个话题","mockExam":"","completionRate":1},
+    {"week":"第9周","startDate":"2026-07-14","endDate":"2026-07-20","phase":"真题强化期","coreTask":"剑桥真题训练；限时做题；整理错题；准备7月首考","listening":"每周2–3套听力；错题句精听+跟读","reading":"每周6–8篇；开始60分钟限时","writing":"每周2篇Task2 + 1篇Task1","speaking":"Part 2 素材库；每周5个话题","mockExam":"7月首考前完整模考","completionRate":1},
+    {"week":"第10周","startDate":"2026-07-21","endDate":"2026-07-27","phase":"真题强化期","coreTask":"剑桥真题训练；限时做题；整理错题；准备7月首考","listening":"每周2–3套听力；错题句精听+跟读","reading":"每周6–8篇；开始60分钟限时","writing":"每周2篇Task2 + 1篇Task1","speaking":"Part 2 素材库；每周5个话题","mockExam":"建议首考：7月下旬","completionRate":1},
+    {"week":"第11周","startDate":"2026-07-28","endDate":"2026-08-03","phase":"真题强化期","coreTask":"剑桥真题训练；限时做题；整理错题；准备7月首考","listening":"每周2–3套听力；错题句精听+跟读","reading":"每周6–8篇；开始60分钟限时","writing":"每周2篇Task2 + 1篇Task1","speaking":"Part 2 素材库；每周5个话题","mockExam":"","completionRate":1},
+    {"week":"第12周","startDate":"2026-08-04","endDate":"2026-08-10","phase":"提分冲刺期","coreTask":"根据首考结果补短板；听力与写作重点突破；9月二考","listening":"错题分类；目标26–29题；练Section 3/4","reading":"稳定27题以上；专攻判断和匹配题","writing":"固定模板；每周至少2套作文","speaking":"Part 3观点+原因+例子；练面试表达","mockExam":"","completionRate":1},
+    {"week":"第13周","startDate":"2026-08-11","endDate":"2026-08-17","phase":"提分冲刺期","coreTask":"根据首考结果补短板；听力与写作重点突破；9月二考","listening":"错题分类；目标26–29题；练Section 3/4","reading":"稳定27题以上；专攻判断和匹配题","writing":"固定模板；每周至少2套作文","speaking":"Part 3观点+原因+例子；练面试表达","mockExam":"","completionRate":1},
+    {"week":"第14周","startDate":"2026-08-18","endDate":"2026-08-24","phase":"提分冲刺期","coreTask":"根据首考结果补短板；听力与写作重点突破；9月二考","listening":"错题分类；目标26–29题；练Section 3/4","reading":"稳定27题以上；专攻判断和匹配题","writing":"固定模板；每周至少2套作文","speaking":"Part 3观点+原因+例子；练面试表达","mockExam":"","completionRate":1},
+    {"week":"第15周","startDate":"2026-08-25","endDate":"2026-08-31","phase":"提分冲刺期","coreTask":"根据首考结果补短板；听力与写作重点突破；9月二考","listening":"错题分类；目标26–29题；练Section 3/4","reading":"稳定27题以上；专攻判断和匹配题","writing":"固定模板；每周至少2套作文","speaking":"Part 3观点+原因+例子；练面试表达","mockExam":"二考前完整模考","completionRate":1},
+    {"week":"第16周","startDate":"2026-09-01","endDate":"2026-09-07","phase":"提分冲刺期","coreTask":"根据首考结果补短板；听力与写作重点突破；9月二考","listening":"错题分类；目标26–29题；练Section 3/4","reading":"稳定27题以上；专攻判断和匹配题","writing":"固定模板；每周至少2套作文","speaking":"Part 3观点+原因+例子；练面试表达","mockExam":"建议二考：9月初","completionRate":1},
+    {"week":"第17周","startDate":"2026-09-08","endDate":"2026-09-14","phase":"提分冲刺期","coreTask":"根据首考结果补短板；听力与写作重点突破；9月二考","listening":"错题分类；目标26–29题；练Section 3/4","reading":"稳定27题以上；专攻判断和匹配题","writing":"固定模板；每周至少2套作文","speaking":"Part 3观点+原因+例子；练面试表达","mockExam":"","completionRate":1},
+    {"week":"第18周","startDate":"2026-09-15","endDate":"2026-09-21","phase":"提分冲刺期","coreTask":"根据首考结果补短板；听力与写作重点突破；9月二考","listening":"错题分类；目标26–29题；练Section 3/4","reading":"稳定27题以上；专攻判断和匹配题","writing":"固定模板；每周至少2套作文","speaking":"Part 3观点+原因+例子；练面试表达","mockExam":"","completionRate":1},
+    {"week":"第19周","startDate":"2026-09-22","endDate":"2026-09-28","phase":"最终稳定期","coreTask":"稳定分数；全套模考；补最低单项；10月底前拿最终成绩","listening":"保持手感；每周2套完整听力","reading":"全套限时；减少低级错误","writing":"按题型复盘；补最低单项","speaking":"口语题库回炉；科研经历英文表达","mockExam":"","completionRate":1},
+    {"week":"第20周","startDate":"2026-09-29","endDate":"2026-10-05","phase":"最终稳定期","coreTask":"稳定分数；全套模考；补最低单项；10月底前拿最终成绩","listening":"保持手感；每周2套完整听力","reading":"全套限时；减少低级错误","writing":"按题型复盘；补最低单项","speaking":"口语题库回炉；科研经历英文表达","mockExam":"最终模考","completionRate":1},
+    {"week":"第21周","startDate":"2026-10-06","endDate":"2026-10-12","phase":"最终稳定期","coreTask":"稳定分数；全套模考；补最低单项；10月底前拿最终成绩","listening":"保持手感；每周2套完整听力","reading":"全套限时；减少低级错误","writing":"按题型复盘；补最低单项","speaking":"口语题库回炉；科研经历英文表达","mockExam":"","completionRate":1},
+    {"week":"第22周","startDate":"2026-10-13","endDate":"2026-10-19","phase":"最终稳定期","coreTask":"稳定分数；全套模考；补最低单项；10月底前拿最终成绩","listening":"保持手感；每周2套完整听力","reading":"全套限时；减少低级错误","writing":"按题型复盘；补最低单项","speaking":"口语题库回炉；科研经历英文表达","mockExam":"","completionRate":1},
+    {"week":"第23周","startDate":"2026-10-20","endDate":"2026-10-26","phase":"最终稳定期","coreTask":"稳定分数；全套模考；补最低单项；10月底前拿最终成绩","listening":"保持手感；每周2套完整听力","reading":"全套限时；减少低级错误","writing":"按题型复盘；补最低单项","speaking":"口语题库回炉；科研经历英文表达","mockExam":"最终考试/补考缓冲","completionRate":1},
+    {"week":"第24周","startDate":"2026-10-27","endDate":"2026-10-31","phase":"最终稳定期","coreTask":"稳定分数；全套模考；补最低单项；10月底前拿最终成绩","listening":"保持手感；每周2套完整听力","reading":"全套限时；减少低级错误","writing":"按题型复盘；补最低单项","speaking":"口语题库回炉；科研经历英文表达","mockExam":"","completionRate":1}
+  ],
+  "dailyTracker": (function() {
+    var days = [];
+    var start = new Date("2026-05-19T00:00:00");
+    var end = new Date("2026-10-31T00:00:00");
+    var cur = new Date(start);
+    // Phase info by week
+    var phaseMap = {};
+    var weekMap = {};
+    [{"week":"第1周","start":"2026-05-19","end":"2026-05-25","phase":"基础补强期"},
+     {"week":"第2周","start":"2026-05-26","end":"2026-06-01","phase":"基础补强期"},
+     {"week":"第3周","start":"2026-06-02","end":"2026-06-08","phase":"基础补强期"},
+     {"week":"第4周","start":"2026-06-09","end":"2026-06-15","phase":"基础补强期"},
+     {"week":"第5周","start":"2026-06-16","end":"2026-06-22","phase":"真题强化期"},
+     {"week":"第6周","start":"2026-06-23","end":"2026-06-29","phase":"真题强化期"},
+     {"week":"第7周","start":"2026-06-30","end":"2026-07-06","phase":"真题强化期"},
+     {"week":"第8周","start":"2026-07-07","end":"2026-07-13","phase":"真题强化期"},
+     {"week":"第9周","start":"2026-07-14","end":"2026-07-20","phase":"真题强化期"},
+     {"week":"第10周","start":"2026-07-21","end":"2026-07-27","phase":"真题强化期"},
+     {"week":"第11周","start":"2026-07-28","end":"2026-08-03","phase":"真题强化期"},
+     {"week":"第12周","start":"2026-08-04","end":"2026-08-10","phase":"提分冲刺期"},
+     {"week":"第13周","start":"2026-08-11","end":"2026-08-17","phase":"提分冲刺期"},
+     {"week":"第14周","start":"2026-08-18","end":"2026-08-24","phase":"提分冲刺期"},
+     {"week":"第15周","start":"2026-08-25","end":"2026-08-31","phase":"提分冲刺期"},
+     {"week":"第16周","start":"2026-09-01","end":"2026-09-07","phase":"提分冲刺期"},
+     {"week":"第17周","start":"2026-09-08","end":"2026-09-14","phase":"提分冲刺期"},
+     {"week":"第18周","start":"2026-09-15","end":"2026-09-21","phase":"提分冲刺期"},
+     {"week":"第19周","start":"2026-09-22","end":"2026-09-28","phase":"最终稳定期"},
+     {"week":"第20周","start":"2026-09-29","end":"2026-10-05","phase":"最终稳定期"},
+     {"week":"第21周","start":"2026-10-06","end":"2026-10-12","phase":"最终稳定期"},
+     {"week":"第22周","start":"2026-10-13","end":"2026-10-19","phase":"最终稳定期"},
+     {"week":"第23周","start":"2026-10-20","end":"2026-10-26","phase":"最终稳定期"},
+     {"week":"第24周","start":"2026-10-27","end":"2026-10-31","phase":"最终稳定期"}].forEach(function(w) {
+      var s = new Date(w.start + 'T00:00:00'), e = new Date(w.end + 'T00:00:00');
+      for (var d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) {
+        var key = d.toISOString().split('T')[0];
+        phaseMap[key] = w.phase;
+        weekMap[key] = w.week;
+      }
+    });
+
+    // Task templates by phase
+    var taskTemplates = {
+      "基础补强期": {
+        listeningMin: 40, readingMin: 40, writingMin: 35, speakingMin: 25, vocabMin: 20, otherMin: 0, totalMin: 160,
+        listeningTask: "听力精听/语料库拼写", readingTask: "阅读1篇；定位练习", writingTask: "作文结构/句型积累", speakingTask: "Part 1录音"
+      },
+      "真题强化期": {
+        listeningMin: 45, readingMin: 45, writingMin: 45, speakingMin: 30, vocabMin: 15, otherMin: 0, totalMin: 180,
+        listeningTask: "真题听力+错题精听", readingTask: "阅读限时训练", writingTask: "Task1/Task2写作", speakingTask: "Part2素材练习"
+      },
+      "提分冲刺期": {
+        listeningMin: 50, readingMin: 40, writingMin: 45, speakingMin: 30, vocabMin: 15, otherMin: 0, totalMin: 180,
+        listeningTask: "Section3/4专项+复盘", readingTask: "判断/匹配专项", writingTask: "完整作文+修改", speakingTask: "Part3观点表达"
+      },
+      "最终稳定期": {
+        listeningMin: 45, readingMin: 45, writingMin: 40, speakingMin: 30, vocabMin: 20, otherMin: 0, totalMin: 180,
+        listeningTask: "完整听力套题", readingTask: "全套限时训练", writingTask: "按题型复盘", speakingTask: "题库回炉+科研英语"
+      }
+    };
+
+    while (cur <= end) {
+      var dateStr = cur.toISOString().split('T')[0];
+      var phase = phaseMap[dateStr] || "基础补强期";
+      var t = taskTemplates[phase];
+      days.push({
+        date: dateStr,
+        week: weekMap[dateStr] || "",
+        phase: phase,
+        listeningMin: t.listeningMin, readingMin: t.readingMin, writingMin: t.writingMin,
+        speakingMin: t.speakingMin, vocabMin: t.vocabMin, otherMin: t.otherMin, totalMin: t.totalMin,
+        completion: 1,
+        listeningTask: t.listeningTask, readingTask: t.readingTask, writingTask: t.writingTask, speakingTask: t.speakingTask,
+        status: "未开始", note: ""
+      });
+      cur.setDate(cur.getDate() + 1);
+    }
+    return days;
+  })(),
+  "mockTests": [
+    {"date":"2026-07-01","source":"剑雅诊断半套","listeningCorrect":null,"listeningScore":"","readingCorrect":null,"readingScore":"","writingT1":"","writingT2":"","speaking":"","totalEstimate":0,"issues":"记录真实弱项","actions":"调整7月学习重点"},
+    {"date":"2026-07-13","source":"剑雅完整模考1","listeningCorrect":null,"listeningScore":"","readingCorrect":null,"readingScore":"","writingT1":"","writingT2":"","speaking":"","totalEstimate":0,"issues":"","actions":"首考前复盘"},
+    {"date":"2026-08-10","source":"首考后模考2","listeningCorrect":null,"listeningScore":"","readingCorrect":null,"readingScore":"","writingT1":"","writingT2":"","speaking":"","totalEstimate":0,"issues":"","actions":"补最低单项"},
+    {"date":"2026-08-31","source":"二考前模考3","listeningCorrect":null,"listeningScore":"","readingCorrect":null,"readingScore":"","writingT1":"","writingT2":"","speaking":"","totalEstimate":0,"issues":"","actions":"9月二考策略"},
+    {"date":"2026-09-29","source":"最终稳定模考4","listeningCorrect":null,"listeningScore":"","readingCorrect":null,"readingScore":"","writingT1":"","writingT2":"","speaking":"","totalEstimate":0,"issues":"","actions":"10月终考准备"}
+  ],
+  "scoreConversion": [
+    {"listeningCorrect":"23–25","listeningScore":"6.0","readingCorrect":"23–26","readingScore":"6.0"},
+    {"listeningCorrect":"26–29","listeningScore":"6.5","readingCorrect":"27–29","readingScore":"6.5"},
+    {"listeningCorrect":"30–31","listeningScore":"7.0","readingCorrect":"30–32","readingScore":"7.0"},
+    {"listeningCorrect":"32–34","listeningScore":"7.5","readingCorrect":"33–34","readingScore":"7.5"},
+    {"listeningCorrect":"35–36","listeningScore":"8.0","readingCorrect":"35–36","readingScore":"8.0"},
+    {"listeningCorrect":"37–40","listeningScore":"8.5–9.0","readingCorrect":"37–40","readingScore":"8.5–9.0"}
+  ],
+  "materials": [
+    {"category":"口语 Part 2","topic":"一个重要项目","content":"嗓音疾病AI六分类项目：从语音中提取多视角Mel特征，辅助早期筛查。","keywords":"AI-assisted diagnosis; voice disorder; clinical screening","scenario":"Describe a project / challenge / achievement","mastery":"待练习","notes":"可用于博士面试"},
+    {"category":"口语 Part 2","topic":"一个帮助你的人","content":"医院或校内导师帮助你理解临床问题，让模型更贴近真实场景。","keywords":"clinical relevance; supervisor; interdisciplinary research","scenario":"person / teacher / advice","mastery":"待练习","notes":"避免背诵感"},
+    {"category":"口语 Part 3","topic":"科技与医疗","content":"AI不能替代医生，但可以提供额外信息、减少工作量、提高筛查效率。","keywords":"reduce workload; provide additional evidence; accessibility","scenario":"technology / healthcare / society","mastery":"待练习","notes":"和研究方向高度匹配"},
+    {"category":"写作 Task 2","topic":"Technology","content":"技术提高效率，但需要数据质量、伦理和可解释性支持。","keywords":"efficiency; transparency; privacy; reliability","scenario":"agree/discuss/problem-solution","mastery":"待整理","notes":"准备2个例子"},
+    {"category":"写作 Task 2","topic":"Education","content":"在线学习灵活，但师生互动和自律仍重要。","keywords":"flexibility; interaction; self-discipline","scenario":"advantages/disadvantages","mastery":"待整理","notes":"准备模板句"},
+    {"category":"写作 Task 1","topic":"趋势图","content":"整体趋势优先写；避免罗列所有数字。","keywords":"increase; decline; fluctuate; remain stable","scenario":"line/bar/table","mastery":"待练习","notes":"Overview必须有"}
+  ],
+  "resources": [
+    {"module":"听力","materials":"剑桥雅思真题14–19；雅思王听力语料库","frequency":"每天40–50分钟","recordLocation":"每日打卡/模考记录","notes":"做题后必须精听错题句，不只看答案","standard":"稳定26题以上"},
+    {"module":"阅读","materials":"剑桥雅思真题14–19","frequency":"每天1篇；后期限时整套","recordLocation":"每日打卡/模考记录","notes":"重视定位、同义替换、判断题逻辑","standard":"稳定27题以上"},
+    {"module":"写作","materials":"Task 1图表框架；Task 2四类题型模板","frequency":"每周2篇Task2+1篇Task1","recordLocation":"写作口语素材库","notes":"先保结构清楚，不追求复杂句","standard":"Task1/2均不跑题"},
+    {"module":"口语","materials":"Part1高频题；Part2素材库；Part3观点表达","frequency":"每天录音10–30分钟","recordLocation":"写作口语素材库","notes":"用真实科研经历做素材","standard":"Part2可连续说2分钟"},
+    {"module":"模考","materials":"完整听力+阅读+作文；口语可录音模拟","frequency":"每2–3周一次","recordLocation":"模考记录","notes":"模考后写出主要问题和下一步动作","standard":"总分稳定6.5"},
+    {"module":"申请联动","materials":"英文CV、Research Proposal、套磁邮件","frequency":"8月开始同步推进","recordLocation":"总览","notes":"不要等雅思出来再套磁","standard":"10月底前有可提交成绩"}
+  ],
+  "_templateKeyDates": [
+    {"event":"计划开始","date":"2026-05-19"},
+    {"event":"建议首考","date":"2026-07-20"},
+    {"event":"建议二考","date":"2026-09-05"},
+    {"event":"最终考试/出分缓冲","date":"2026-10-20"},
+    {"event":"HKPFS主轮截止预估","date":"2026-12-01"}
+  ],
+  "_templateWeekly": null, // set below
+  "_templateTracker": null,  // set below
+  "_templateWeekDefs": [
+    {"week":"第1周","start":"2026-05-19","end":"2026-05-25","phase":"基础补强期"},
+    {"week":"第2周","start":"2026-05-26","end":"2026-06-01","phase":"基础补强期"},
+    {"week":"第3周","start":"2026-06-02","end":"2026-06-08","phase":"基础补强期"},
+    {"week":"第4周","start":"2026-06-09","end":"2026-06-15","phase":"基础补强期"},
+    {"week":"第5周","start":"2026-06-16","end":"2026-06-22","phase":"真题强化期"},
+    {"week":"第6周","start":"2026-06-23","end":"2026-06-29","phase":"真题强化期"},
+    {"week":"第7周","start":"2026-06-30","end":"2026-07-06","phase":"真题强化期"},
+    {"week":"第8周","start":"2026-07-07","end":"2026-07-13","phase":"真题强化期"},
+    {"week":"第9周","start":"2026-07-14","end":"2026-07-20","phase":"真题强化期"},
+    {"week":"第10周","start":"2026-07-21","end":"2026-07-27","phase":"真题强化期"},
+    {"week":"第11周","start":"2026-07-28","end":"2026-08-03","phase":"真题强化期"},
+    {"week":"第12周","start":"2026-08-04","end":"2026-08-10","phase":"提分冲刺期"},
+    {"week":"第13周","start":"2026-08-11","end":"2026-08-17","phase":"提分冲刺期"},
+    {"week":"第14周","start":"2026-08-18","end":"2026-08-24","phase":"提分冲刺期"},
+    {"week":"第15周","start":"2026-08-25","end":"2026-08-31","phase":"提分冲刺期"},
+    {"week":"第16周","start":"2026-09-01","end":"2026-09-07","phase":"提分冲刺期"},
+    {"week":"第17周","start":"2026-09-08","end":"2026-09-14","phase":"提分冲刺期"},
+    {"week":"第18周","start":"2026-09-15","end":"2026-09-21","phase":"提分冲刺期"},
+    {"week":"第19周","start":"2026-09-22","end":"2026-09-28","phase":"最终稳定期"},
+    {"week":"第20周","start":"2026-09-29","end":"2026-10-05","phase":"最终稳定期"},
+    {"week":"第21周","start":"2026-10-06","end":"2026-10-12","phase":"最终稳定期"},
+    {"week":"第22周","start":"2026-10-13","end":"2026-10-19","phase":"最终稳定期"},
+    {"week":"第23周","start":"2026-10-20","end":"2026-10-26","phase":"最终稳定期"},
+    {"week":"第24周","start":"2026-10-27","end":"2026-10-31","phase":"最终稳定期"}
+  ]
+};
+
+// Preserve original template data
+EMBEDDED_DATA._templateWeekly = EMBEDDED_DATA.weeklyPlans.slice();
+EMBEDDED_DATA._templateTracker = EMBEDDED_DATA.dailyTracker.slice();
+
+// ==================== DYNAMIC DATA GENERATORS ====================
+function generateKeyDates(startDateStr) {
+  var orig = EMBEDDED_DATA._templateKeyDates;
+  return orig.map(function(k) {
+    return { event: k.event, date: shiftDate(k.date) };
+  });
+}
+
+function generateWeeklyPlans(startDateStr) {
+  var tmpl = EMBEDDED_DATA._templateWeekly;
+  return tmpl.map(function(w) {
+    var wp = Object.assign({}, w);
+    wp.startDate = shiftDate(w.startDate);
+    wp.endDate = shiftDate(w.endDate);
+    return wp;
+  });
+}
+
+function generateDailyTracker(startDateStr) {
+  var days = [];
+  var origS = new Date(ORIGINAL_START + 'T00:00:00');
+  var newS = new Date(startDateStr + 'T00:00:00');
+  var offset = Math.round((newS - origS) / 86400000);
+
+  var phaseMap = {};
+  var weekMap = {};
+  EMBEDDED_DATA._templateWeekDefs.forEach(function(w) {
+    var ws = new Date(shiftDate(w.start) + 'T00:00:00');
+    var we = new Date(shiftDate(w.end) + 'T00:00:00');
+    for (var d = new Date(ws); d <= we; d.setDate(d.getDate() + 1)) {
+      var key = d.toISOString().split('T')[0];
+      phaseMap[key] = w.phase;
+      weekMap[key] = w.week;
+    }
+  });
+
+  var taskTemplates = {
+    "基础补强期": {
+      listeningMin: 40, readingMin: 40, writingMin: 35, speakingMin: 25, vocabMin: 20, otherMin: 0, totalMin: 160,
+      listeningTask: "听力精听/语料库拼写", readingTask: "阅读1篇；定位练习", writingTask: "作文结构/句型积累", speakingTask: "Part 1录音"
+    },
+    "真题强化期": {
+      listeningMin: 45, readingMin: 45, writingMin: 45, speakingMin: 30, vocabMin: 15, otherMin: 0, totalMin: 180,
+      listeningTask: "真题听力+错题精听", readingTask: "阅读限时训练", writingTask: "Task1/Task2写作", speakingTask: "Part2素材练习"
+    },
+    "提分冲刺期": {
+      listeningMin: 50, readingMin: 40, writingMin: 45, speakingMin: 30, vocabMin: 15, otherMin: 0, totalMin: 180,
+      listeningTask: "Section3/4专项+复盘", readingTask: "判断/匹配专项", writingTask: "完整作文+修改", speakingTask: "Part3观点表达"
+    },
+    "最终稳定期": {
+      listeningMin: 45, readingMin: 45, writingMin: 40, speakingMin: 30, vocabMin: 20, otherMin: 0, totalMin: 180,
+      listeningTask: "完整听力套题", readingTask: "全套限时训练", writingTask: "按题型复盘", speakingTask: "题库回炉+科研英语"
+    }
+  };
+
+  // Generate all days between shifted start and shifted end
+  var origEnd = new Date(ORIGINAL_END + 'T00:00:00');
+  var planEnd = new Date(origEnd);
+  planEnd.setDate(planEnd.getDate() + offset);
+  var cur = new Date(newS);
+  var endDate = planEnd;
+
+  while (cur <= endDate) {
+    var dateStr = cur.toISOString().split('T')[0];
+    var phase = phaseMap[dateStr] || "基础补强期";
+    var t = taskTemplates[phase];
+    days.push({
+      date: dateStr,
+      week: weekMap[dateStr] || "",
+      phase: phase,
+      listeningMin: t.listeningMin, readingMin: t.readingMin, writingMin: t.writingMin,
+      speakingMin: t.speakingMin, vocabMin: t.vocabMin, otherMin: t.otherMin, totalMin: t.totalMin,
+      completion: 1,
+      listeningTask: t.listeningTask, readingTask: t.readingTask, writingTask: t.writingTask, speakingTask: t.speakingTask,
+      status: "未开始", note: ""
+    });
+    cur.setDate(cur.getDate() + 1);
+  }
+  return days;
+}
+
+function onPlanStartChange(dateStr) {
+  if (!dateStr) return;
+  setPlanStartDate(dateStr);
+  // Update selected day if it falls outside new range
+  var plans = EMBEDDED_DATA.dailyTracker;
+  if (selectedDay < plans[0].date) selectedDay = plans[0].date;
+  if (selectedDay > plans[plans.length-1].date) selectedDay = plans[plans.length-1].date;
+  selectDay(selectedDay);
+}
+
+// ==================== LOCAL STORAGE ====================
+function loadFromStorage(key, defaultVal) {
+  try {
+    var raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : defaultVal;
+  } catch(e) { return defaultVal; }
+}
+function saveToStorage(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+var dailyLogs = loadFromStorage('ielts_daily_logs', {});
+var mockTestsStore = loadFromStorage('ielts_mock_tests', null);
+var materialsStore = loadFromStorage('ielts_materials', {});
+
+if (mockTestsStore === null) {
+  mockTestsStore = EMBEDDED_DATA.mockTests.map(function(m) {
+    return Object.assign({}, m, { id: Date.now() + Math.random() });
+  });
+  saveToStorage('ielts_mock_tests', mockTestsStore);
+}
+// Ensure each mock test has an id
+mockTestsStore.forEach(function(m) { if (!m.id) m.id = Date.now() + Math.random(); });
+
+// ==================== HELPERS ====================
+var phaseClass = {
+  '基础补强期': 'foundation',
+  '真题强化期': 'intensive',
+  '提分冲刺期': 'sprint',
+  '最终稳定期': 'final'
+};
+var skillIcons = { 'listening': '🎧', 'reading': '📖', 'writing': '✍️', 'speaking': '🗣️', 'vocab': '📝' };
+var skillKeys = ['listening', 'reading', 'writing', 'speaking', 'vocab'];
+var skillLabels = { 'listening': '听力', 'reading': '阅读', 'writing': '写作', 'speaking': '口语', 'vocab': '单词' };
+
+function getToday() { return new Date().toISOString().split('T')[0]; }
+function formatDateCN(dateStr) {
+  var parts = dateStr.split('-');
+  return parts[0] + '年' + parseInt(parts[1]) + '月' + parseInt(parts[2]) + '日';
+}
+
+// ==================== TAB SWITCHING ====================
+document.getElementById('tabNav').addEventListener('click', function(e) {
+  if (e.target.tagName === 'BUTTON') {
+    var tab = e.target.dataset.tab;
+    document.querySelectorAll('.tab-nav button').forEach(function(b) { b.classList.remove('active'); });
+    e.target.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.remove('active'); });
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (tab === 'dashboard') renderDashboard();
+    if (tab === 'daily') { renderHeatmap(); selectDay(selectedDay); }
+    if (tab === 'mock') renderMockTests();
+  }
+});
+
+// ==================== DASHBOARD ====================
+function renderDashboard() {
+  // Score cards
+  var scoreHTML = '';
+  EMBEDDED_DATA.targets.forEach(function(t, idx) {
+    var isOverall = t.subject === 'Overall';
+    scoreHTML += '<div class="score-card' + (isOverall ? ' overall' : '') + (t.currentScore !== null ? ' current' : '') + '">' +
+      '<div class="subject">' + t.subject + '</div>' +
+      '<div class="target">' + (t.currentScore !== null ? t.currentScore : '--') + '</div>' +
+      '<div class="range">保底 ' + t.minScore + ' / 理想 ' + t.idealScore + '</div>' +
+    '</div>';
+  });
+  document.getElementById('scoreCards').innerHTML = scoreHTML;
+
+  // Stats
+  var totalPlanDays = EMBEDDED_DATA.dailyTracker.length;
+  var doneDays = Object.keys(dailyLogs).filter(function(d) { return dailyLogs[d] && dailyLogs[d].completed; }).length;
+  var rate = totalPlanDays > 0 ? Math.round(doneDays / totalPlanDays * 100) : 0;
+  var today = getToday();
+  var firstExamDate = shiftDate(ORIGINAL_FIRST_EXAM);
+  var daysToExam = Math.max(0, Math.ceil((new Date(firstExamDate + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000));
+
+  document.getElementById('statTotalDays').textContent = totalPlanDays;
+  document.getElementById('statDoneDays').textContent = doneDays;
+  document.getElementById('statRate').textContent = rate + '%';
+  document.getElementById('statDaysToExam').textContent = daysToExam;
+  document.getElementById('overallProgress').style.width = rate + '%';
+
+  // Phase timeline with progress
+  var phaseHTML = '';
+  EMBEDDED_DATA.phases.forEach(function(p) {
+    var cls = phaseClass[p.name] || '';
+    var phaseDays = EMBEDDED_DATA.dailyTracker.filter(function(d) { return d.phase === p.name; });
+    var phaseDone = phaseDays.filter(function(d) { return dailyLogs[d.date] && dailyLogs[d.date].completed; }).length;
+    var phaseRate = phaseDays.length > 0 ? Math.round(phaseDone / phaseDays.length * 100) : 0;
+    phaseHTML += '<div class="phase-chip ' + cls + '">' +
+      '<div class="phase-name">' + p.name + '</div>' +
+      '<div class="phase-date">' + p.timeRange + '</div>' +
+      '<div class="phase-focus">🎯 ' + p.focus + '</div>' +
+      '<div class="phase-focus" style="margin-top:2px;">💡 ' + p.action + '</div>' +
+      '<div class="phase-progress">进度: ' + phaseDone + '/' + phaseDays.length + ' (' + phaseRate + '%)</div>' +
+    '</div>';
+  });
+  document.getElementById('phaseTimeline').innerHTML = phaseHTML;
+}
+
+// ==================== WEEKLY PLAN ====================
+function renderWeeklyPlan() {
+  var phases = ['基础补强期', '真题强化期', '提分冲刺期', '最终稳定期'];
+  var html = '';
+  phases.forEach(function(phase) {
+    var weeks = EMBEDDED_DATA.weeklyPlans.filter(function(w) { return w.phase === phase; });
+    if (!weeks.length) return;
+    var cls = phaseClass[phase] || '';
+    html += '<div class="phase-section">';
+    html += '<div class="phase-header ' + cls + '" onclick="togglePhase(this)">';
+    html += '<span>' + phase + ' (' + weeks.length + '周)</span>';
+    html += '<span class="toggle-icon">▼</span>';
+    html += '</div>';
+    html += '<div class="phase-body">';
+    weeks.forEach(function(w) {
+      html += '<div class="week-card">';
+      html += '<div class="week-label">' + w.week + ' <span style="font-weight:400;font-size:0.78rem;">' + w.coreTask + '</span></div>';
+      html += '<div class="week-dates">📅 ' + w.startDate + ' ~ ' + w.endDate + '</div>';
+      html += '<div class="task-grid">';
+      html += '<div class="task-item"><div class="skill">🎧 听力</div>' + w.listening + '</div>';
+      html += '<div class="task-item"><div class="skill">📖 阅读</div>' + w.reading + '</div>';
+      html += '<div class="task-item"><div class="skill">✍️ 写作</div>' + w.writing + '</div>';
+      html += '<div class="task-item"><div class="skill">🗣️ 口语</div>' + w.speaking + '</div>';
+      html += '</div>';
+      if (w.mockExam) {
+        html += '<div class="mock-exam">⚠️ ' + w.mockExam + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+  document.getElementById('weeklyPlanContainer').innerHTML = html;
+}
+
+function togglePhase(header) {
+  var body = header.nextElementSibling;
+  var icon = header.querySelector('.toggle-icon');
+  if (body.style.display === 'none') {
+    body.style.display = 'block';
+    icon.textContent = '▼';
+  } else {
+    body.style.display = 'none';
+    icon.textContent = '▶';
+  }
+}
+
+// ==================== DAILY TRACKER ====================
+var selectedDay = getToday();
+// Clamp to plan range (dynamic)
+function clampToPlanRange(dateStr) {
+  var plans = EMBEDDED_DATA.dailyTracker;
+  if (!plans.length) return dateStr;
+  var minD = plans[0].date;
+  var maxD = plans[plans.length - 1].date;
+  if (dateStr < minD) return minD;
+  if (dateStr > maxD) return maxD;
+  return dateStr;
+}
+selectedDay = clampToPlanRange(selectedDay);
+
+function renderHeatmap() {
+  var plans = EMBEDDED_DATA.dailyTracker;
+  var today = getToday();
+
+  // Build date -> plan map
+  var planMap = {};
+  plans.forEach(function(d) { planMap[d.date] = d; });
+
+  // Determine grid span: start from the Sunday on/before first day, end on Saturday on/after last day
+  var firstDate = new Date(plans[0].date + 'T00:00:00');
+  var lastDate = new Date(plans[plans.length - 1].date + 'T00:00:00');
+  var gridStart = new Date(firstDate);
+  gridStart.setDate(gridStart.getDate() - gridStart.getDay()); // back to Sunday
+  var gridEnd = new Date(lastDate);
+  gridEnd.setDate(gridEnd.getDate() + (6 - gridEnd.getDay())); // forward to Saturday
+
+  var totalWeeks = Math.round((gridEnd - gridStart) / 86400000 / 7) + 1;
+  document.getElementById('heatmapGrid').style.setProperty('--weeks', totalWeeks);
+
+  // Month labels: detect month changes across columns
+  var monthLabels = [];
+  var months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  var prevMonth = -1;
+  var monthStartCol = 0;
+  for (var col = 0; col < totalWeeks; col++) {
+    var d = new Date(gridStart);
+    d.setDate(d.getDate() + col * 7); // Sunday of this week
+    // Check any day in this column that falls in a new month
+    var foundMonth = -1;
+    for (var rd = 0; rd < 7; rd++) {
+      var dayInWeek = new Date(d);
+      dayInWeek.setDate(dayInWeek.getDate() + rd);
+      var m = dayInWeek.getMonth();
+      if (m !== prevMonth) {
+        if (prevMonth >= 0) {
+          monthLabels.push({ month: months[prevMonth], col: monthStartCol, span: col - monthStartCol });
+        }
+        prevMonth = m;
+        monthStartCol = col;
+        break;
+      }
+    }
+  }
+  // Last month
+  if (prevMonth >= 0) {
+    monthLabels.push({ month: months[prevMonth], col: monthStartCol, span: totalWeeks - monthStartCol });
+  }
+
+  var monthsHTML = '';
+  var cellSize = 14, cellGap = 3, cellTotal = cellSize + cellGap;
+  monthLabels.forEach(function(ml) {
+    var leftPx = ml.col * cellTotal;
+    monthsHTML += '<span style="left:' + leftPx + 'px">' + ml.month + '</span>';
+  });
+  document.getElementById('heatmapMonths').innerHTML = monthsHTML;
+
+  // Day labels: show every other day (Sun, Tue, Thu, Sat) — GitHub shows Mon, Wed, Fri but we match Chinese convention
+  var dayNames = ['日', '一', '二', '三', '四', '五', '六'];
+  var showDays = [0, 2, 4, 6]; // Sun, Tue, Thu, Sat
+  var dayLabelsHTML = '';
+  for (var i = 0; i < 7; i++) {
+    if (showDays.indexOf(i) >= 0) {
+      dayLabelsHTML += '<span>' + dayNames[i] + '</span>';
+    } else {
+      dayLabelsHTML += '<span></span>';
+    }
+  }
+  document.getElementById('heatmapDayLabels').innerHTML = dayLabelsHTML;
+
+  // Grid cells
+  var cellsHTML = '';
+  for (var col = 0; col < totalWeeks; col++) {
+    for (var row = 0; row < 7; row++) {
+      var d = new Date(gridStart);
+      d.setDate(d.getDate() + col * 7 + row);
+      var dateStr = d.toISOString().split('T')[0];
+
+      // Skip dates outside the plan range
+      if (dateStr < plans[0].date || dateStr > plans[plans.length-1].date) {
+        cellsHTML += '<div class="heatmap-cell" style="visibility:hidden;pointer-events:none"></div>';
+        continue;
+      }
+
+      var plan = planMap[dateStr];
+      var log = dailyLogs[dateStr];
+      var doneClass = 'done-0';
+      var checkedCount = 0;
+      var tooltip = dateStr;
+      if (log && log.checks) {
+        checkedCount = skillKeys.filter(function(sk) { return log.checks[sk]; }).length;
+        if (checkedCount >= 5) doneClass = 'done-3';
+        else if (checkedCount >= 3) doneClass = 'done-2';
+        else if (checkedCount >= 1) doneClass = 'done-1';
+        tooltip = dateStr + ' · 完成 ' + checkedCount + '/5 项';
+      } else {
+        tooltip = dateStr + ' (未打卡)';
+      }
+      if (plan) tooltip += ' | ' + plan.week;
+      var todayClass = dateStr === today ? ' today' : '';
+      cellsHTML += '<div class="heatmap-cell ' + doneClass + todayClass + '" data-tooltip="' + tooltip + '" onclick="selectDay(\'' + dateStr + '\')"></div>';
+    }
+  }
+  document.getElementById('heatmapGrid').innerHTML = cellsHTML;
+}
+
+function selectDay(dateStr) {
+  selectedDay = dateStr;
+  document.getElementById('currentDateLabel').textContent = formatDateCN(dateStr) + ' ' + getWeekday(dateStr);
+
+  var plan = EMBEDDED_DATA.dailyTracker.find(function(d) { return d.date === dateStr; });
+  if (!plan) {
+    document.getElementById('dayDetail').innerHTML = '<p style="color:#999">该日期不在学习计划范围内</p>';
+    return;
+  }
+
+  var log = dailyLogs[dateStr] || {};
+  var checks = log.checks || {};
+  var phaseCls = phaseClass[plan.phase] || '';
+
+  var html = '<div class="day-meta">';
+  html += '<span class="phase-badge ' + phaseCls + '">' + plan.phase + '</span>';
+  html += '<span class="week-badge">' + plan.week + '</span>';
+  html += '<span class="week-badge">' + plan.totalMin + ' 分钟</span>';
+  html += '</div>';
+
+  html += '<div class="task-checklist">';
+  skillKeys.forEach(function(sk, idx) {
+    var taskKey = sk + 'Task';
+    var taskDesc = plan[taskKey] || '';
+    var icon = skillIcons[sk] || '';
+    var label = skillLabels[sk] || sk;
+    var checked = checks[sk] ? ' checked' : '';
+    var checkedCls = checks[sk] ? ' checked' : '';
+    html += '<div class="task-row' + checkedCls + '">';
+    html += '<input type="checkbox" class="task-check" id="chk_' + sk + '"' + checked + ' onchange="onTaskCheckChange()">';
+    html += '<div class="skill-icon">' + icon + '</div>';
+    html += '<div class="task-info"><div class="task-label">' + label + '</div><div class="task-desc">' + taskDesc + '</div></div>';
+    html += '<span class="min-label">' + plan[sk + 'Min'] + ' min</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  var checkedCount = skillKeys.filter(function(sk) { return checks[sk]; }).length;
+  html += '<div class="day-total"><span>已完成: </span><span class="total-min" id="doneCount">' + checkedCount + '</span><span> / 5 项</span></div>';
+
+  var noteVal = log.note || '';
+  html += '<textarea class="note-input" id="noteInput" placeholder="备注（可选）...">' + noteVal + '</textarea>';
+
+  document.getElementById('dayDetail').innerHTML = html;
+
+  // Update save button
+  var btn = document.getElementById('saveDayBtn');
+  if (log && log.completed) {
+    btn.textContent = '✅ 已打卡（点击更新）';
+    btn.className = 'save-btn done';
+  } else {
+    btn.textContent = '💾 保存打卡';
+    btn.className = 'save-btn';
+  }
+}
+
+function onTaskCheckChange() {
+  var checked = skillKeys.filter(function(sk) {
+    var cb = document.getElementById('chk_' + sk);
+    return cb && cb.checked;
+  }).length;
+  var el = document.getElementById('doneCount');
+  if (el) el.textContent = checked;
+  // Toggle row highlight
+  skillKeys.forEach(function(sk) {
+    var cb = document.getElementById('chk_' + sk);
+    var row = cb ? cb.parentElement : null;
+    if (row) {
+      if (cb.checked) row.classList.add('checked');
+      else row.classList.remove('checked');
+    }
+  });
+}
+
+function saveDayLog() {
+  var plan = EMBEDDED_DATA.dailyTracker.find(function(d) { return d.date === selectedDay; });
+  if (!plan) return;
+  var log = dailyLogs[selectedDay] || {};
+  var checks = {};
+  skillKeys.forEach(function(sk) {
+    var cb = document.getElementById('chk_' + sk);
+    checks[sk] = cb ? cb.checked : false;
+  });
+  log.checks = checks;
+  log.completed = skillKeys.every(function(sk) { return checks[sk]; });
+  log.note = document.getElementById('noteInput').value || '';
+  dailyLogs[selectedDay] = log;
+  saveToStorage('ielts_daily_logs', dailyLogs);
+  renderHeatmap();
+  selectDay(selectedDay);
+  renderDashboard();
+  // Refresh float panel
+  var panel = document.getElementById('floatPanel');
+  if (panel && !panel.classList.contains('hidden')) renderFloatPanel();
+}
+
+function changeDay(offset) {
+  var d = new Date(selectedDay + 'T00:00:00');
+  d.setDate(d.getDate() + offset);
+  selectDay(clampToPlanRange(d.toISOString().split('T')[0]));
+}
+
+function goToToday() {
+  selectDay(clampToPlanRange(getToday()));
+}
+
+function getWeekday(dateStr) {
+  var days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  return days[new Date(dateStr + 'T00:00:00').getDay()];
+}
+
+// ==================== MOCK TESTS ====================
+function renderMockTests() {
+  var html = '';
+  mockTestsStore.forEach(function(m, idx) {
+    html += '<tr>';
+    html += '<td><input type="date" value="' + (m.date || '') + '" onchange="updateMock(' + idx + ', \'date\', this.value)"></td>';
+    html += '<td><input type="text" value="' + escHtml(m.source || '') + '" onchange="updateMock(' + idx + ', \'source\', this.value)" placeholder="剑雅卷号"></td>';
+    html += '<td><input type="number" value="' + (m.listeningCorrect || '') + '" onchange="updateMock(' + idx + ', \'listeningCorrect\', parseInt(this.value)||0)" style="width:60px" min="0" max="40"></td>';
+    html += '<td class="score-cell">' + (m.listeningScore || autoScoreL(m.listeningCorrect)) + '</td>';
+    html += '<td><input type="number" value="' + (m.readingCorrect || '') + '" onchange="updateMock(' + idx + ', \'readingCorrect\', parseInt(this.value)||0)" style="width:60px" min="0" max="40"></td>';
+    html += '<td class="score-cell">' + (m.readingScore || autoScoreR(m.readingCorrect)) + '</td>';
+    html += '<td><input type="text" value="' + escHtml(m.writingT1 || '') + '" onchange="updateMock(' + idx + ', \'writingT1\', this.value)" style="width:50px"></td>';
+    html += '<td><input type="text" value="' + escHtml(m.writingT2 || '') + '" onchange="updateMock(' + idx + ', \'writingT2\', this.value)" style="width:50px"></td>';
+    html += '<td><input type="text" value="' + escHtml(m.speaking || '') + '" onchange="updateMock(' + idx + ', \'speaking\', this.value)" style="width:50px"></td>';
+    html += '<td class="score-cell">' + (m.totalEstimate || calcTotal(m)) + '</td>';
+    html += '<td><input type="text" value="' + escHtml(m.issues || '') + '" onchange="updateMock(' + idx + ', \'issues\', this.value)" placeholder="主要问题"></td>';
+    html += '<td><input type="text" value="' + escHtml(m.actions || '') + '" onchange="updateMock(' + idx + ', \'actions\', this.value)" placeholder="下一步"></td>';
+    html += '<td><button class="delete-btn" onclick="deleteMock(' + idx + ')">✕</button></td>';
+    html += '</tr>';
+  });
+  document.getElementById('mockTableBody').innerHTML = html;
+
+  // Score conversion table
+  var convHTML = '<table><tr><th>正确数</th><th>听力分数</th><th>正确数</th><th>阅读分数</th></tr>';
+  EMBEDDED_DATA.scoreConversion.forEach(function(s) {
+    convHTML += '<tr><td>' + s.listeningCorrect + '</td><td>' + s.listeningScore + '</td><td>' + s.readingCorrect + '</td><td>' + s.readingScore + '</td></tr>';
+  });
+  convHTML += '</table>';
+  document.getElementById('scoreConversionTable').innerHTML = convHTML;
+}
+
+function autoScoreL(correct) {
+  if (!correct) return '';
+  if (correct >= 37) return '8.5-9.0';
+  if (correct >= 35) return '8.0';
+  if (correct >= 32) return '7.5';
+  if (correct >= 30) return '7.0';
+  if (correct >= 26) return '6.5';
+  if (correct >= 23) return '6.0';
+  if (correct >= 18) return '5.5';
+  return '5.0';
+}
+function autoScoreR(correct) {
+  if (!correct) return '';
+  if (correct >= 37) return '8.5-9.0';
+  if (correct >= 35) return '8.0';
+  if (correct >= 33) return '7.5';
+  if (correct >= 30) return '7.0';
+  if (correct >= 27) return '6.5';
+  if (correct >= 23) return '6.0';
+  if (correct >= 18) return '5.5';
+  return '5.0';
+}
+function calcTotal(m) {
+  var l = parseFloat(m.listeningScore) || 0;
+  var r = parseFloat(m.readingScore) || 0;
+  var w = parseFloat(m.writingT1) || 0;
+  var s = parseFloat(m.speaking) || 0;
+  if (!l || !r) return '';
+  var raw = (l + r + w + s) / 4;
+  return raw.toFixed(1);
+}
+function escHtml(s) { return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function updateMock(idx, key, val) {
+  mockTestsStore[idx][key] = val;
+  // Auto-calc scores
+  if (key === 'listeningCorrect') mockTestsStore[idx].listeningScore = autoScoreL(val);
+  if (key === 'readingCorrect') mockTestsStore[idx].readingScore = autoScoreR(val);
+  mockTestsStore[idx].totalEstimate = calcTotal(mockTestsStore[idx]);
+  saveToStorage('ielts_mock_tests', mockTestsStore);
+  renderMockTests();
+}
+function deleteMock(idx) {
+  mockTestsStore.splice(idx, 1);
+  saveToStorage('ielts_mock_tests', mockTestsStore);
+  renderMockTests();
+}
+function addMockTest() {
+  mockTestsStore.push({
+    id: Date.now() + Math.random(),
+    date: getToday(),
+    source: '',
+    listeningCorrect: null, listeningScore: '',
+    readingCorrect: null, readingScore: '',
+    writingT1: '', writingT2: '', speaking: '',
+    totalEstimate: 0, issues: '', actions: ''
+  });
+  saveToStorage('ielts_mock_tests', mockTestsStore);
+  renderMockTests();
+}
+
+// ==================== MATERIALS ====================
+(function renderMaterials() {
+  var html = '';
+  EMBEDDED_DATA.materials.forEach(function(m, idx) {
+    var mastery = materialsStore['mat-' + idx] || m.mastery;
+    html += '<div class="material-card">';
+    html += '<div class="mat-category">' + m.category + '</div>';
+    html += '<div class="mat-topic">' + m.topic + '</div>';
+    html += '<div class="mat-content">' + m.content + '</div>';
+    html += '<div class="mat-keywords">🔑 ' + m.keywords + '</div>';
+    html += '<div class="mat-scenario">📋 适用: ' + m.scenario + '</div>';
+    if (m.notes) html += '<div class="mat-notes">💡 ' + m.notes + '</div>';
+    html += '<div class="mastery-toggle">';
+    var levels = [
+      { key: '待练习', label: '待练习', cls: '' },
+      { key: '练习中', label: '练习中', cls: '' },
+      { key: '已掌握', label: '已掌握', cls: '' }
+    ];
+    if (m.category.startsWith('写作')) {
+      levels = [
+        { key: '待整理', label: '待整理', cls: '' },
+        { key: '已整理', label: '已整理', cls: '' },
+        { key: '已熟练', label: '已熟练', cls: '' }
+      ];
+    }
+    levels.forEach(function(lv) {
+      var activeCls = mastery === lv.key ? ' active-' + (lv.key === '待练习' || lv.key === '待整理' ? 'foundation' : lv.key === '练习中' || lv.key === '已整理' ? 'intensive' : 'mastered') : '';
+      html += '<button class="' + activeCls + '" onclick="setMaterialMastery(' + idx + ', \'' + lv.key + '\')">' + lv.label + '</button>';
+    });
+    html += '</div>';
+    html += '</div>';
+  });
+  document.getElementById('materialCards').innerHTML = html;
+})();
+
+function setMaterialMastery(idx, level) {
+  materialsStore['mat-' + idx] = level;
+  saveToStorage('ielts_materials', materialsStore);
+  // Re-render
+  (function renderMaterials() {
+    var html = '';
+    EMBEDDED_DATA.materials.forEach(function(m, i) {
+      var mastery = materialsStore['mat-' + i] || m.mastery;
+      html += '<div class="material-card">';
+      html += '<div class="mat-category">' + m.category + '</div>';
+      html += '<div class="mat-topic">' + m.topic + '</div>';
+      html += '<div class="mat-content">' + m.content + '</div>';
+      html += '<div class="mat-keywords">🔑 ' + m.keywords + '</div>';
+      html += '<div class="mat-scenario">📋 适用: ' + m.scenario + '</div>';
+      if (m.notes) html += '<div class="mat-notes">💡 ' + m.notes + '</div>';
+      html += '<div class="mastery-toggle">';
+      var levels = [
+        { key: '待练习', label: '待练习', cls: '' },
+        { key: '练习中', label: '练习中', cls: '' },
+        { key: '已掌握', label: '已掌握', cls: '' }
+      ];
+      if (m.category.startsWith('写作')) {
+        levels = [
+          { key: '待整理', label: '待整理', cls: '' },
+          { key: '已整理', label: '已整理', cls: '' },
+          { key: '已熟练', label: '已熟练', cls: '' }
+        ];
+      }
+      levels.forEach(function(lv) {
+        var activeCls = mastery === lv.key ? ' active-' + (lv.key === '待练习' || lv.key === '待整理' ? 'foundation' : lv.key === '练习中' || lv.key === '已整理' ? 'intensive' : 'mastered') : '';
+        html += '<button class="' + activeCls + '" onclick="setMaterialMastery(' + i + ', \'' + lv.key + '\')">' + lv.label + '</button>';
+      });
+      html += '</div>';
+      html += '</div>';
+    });
+    document.getElementById('materialCards').innerHTML = html;
+  })();
+}
+
+// ==================== RESOURCES ====================
+(function renderResources() {
+  var html = '';
+  EMBEDDED_DATA.resources.forEach(function(r) {
+    html += '<tr><td><strong>' + r.module + '</strong></td><td>' + r.materials + '</td><td>' + r.frequency + '</td><td>' + r.recordLocation + '</td><td>' + r.notes + '</td><td>' + r.standard + '</td></tr>';
+  });
+  document.getElementById('resourceTableBody').innerHTML = html;
+})();
+
+// ==================== FLOATING TODAY PANEL ====================
+function toggleFloatPanel() {
+  var panel = document.getElementById('floatPanel');
+  var btn = document.getElementById('floatToggle');
+  var isHidden = panel.classList.contains('hidden');
+  if (isHidden) {
+    renderFloatPanel();
+    panel.classList.remove('hidden');
+    btn.classList.remove('pulse');
+    btn.textContent = '✕';
+  } else {
+    panel.classList.add('hidden');
+    btn.classList.add('pulse');
+    btn.textContent = '📋';
+  }
+}
+
+function renderFloatPanel() {
+  var today = getToday();
+  var plan = EMBEDDED_DATA.dailyTracker.find(function(d) { return d.date === today; });
+  var body = document.getElementById('floatPanelBody');
+
+  if (!plan) {
+    body.innerHTML = '<div class="fp-status pending">📅 今天不在学习计划范围内</div>';
+    return;
+  }
+
+  var log = dailyLogs[today] || {};
+  var checks = log.checks || {};
+  var checkedCount = skillKeys.filter(function(sk) { return checks[sk]; }).length;
+  var isDone = checkedCount >= 5;
+
+  var html = '';
+  if (isDone) {
+    html += '<div class="fp-status done">✅ 全部完成 · ' + formatDateCN(today) + ' ' + getWeekday(today) + '</div>';
+  } else if (checkedCount > 0) {
+    html += '<div class="fp-status pending">🔶 进行中 ' + checkedCount + '/5 · ' + formatDateCN(today) + ' ' + getWeekday(today) + '</div>';
+  } else {
+    html += '<div class="fp-status pending">⏳ 待完成 · ' + formatDateCN(today) + ' ' + getWeekday(today) + ' · ' + plan.week + '</div>';
+  }
+
+  // Task rows
+  skillKeys.forEach(function(sk) {
+    var taskDesc = plan[sk + 'Task'] || '';
+    var icon = skillIcons[sk] || '';
+    var label = skillLabels[sk] || sk;
+    var isChecked = checks[sk];
+    html += '<div class="fp-task' + (isChecked ? ' checked' : '') + '">';
+    html += '<span class="fp-icon">' + (isChecked ? '✅' : icon) + '</span>';
+    html += '<div class="fp-info"><div class="fp-label' + (isChecked ? ' done-min' : '') + '">' + label + '</div><div class="fp-desc" title="' + taskDesc + '">' + taskDesc + '</div></div>';
+    html += '<span class="fp-min' + (isChecked ? ' done-min' : '') + '">' + (isChecked ? '✓' : plan[sk + 'Min'] + ' min') + '</span>';
+    html += '</div>';
+  });
+
+  // Total
+  html += '<div class="fp-total">已完成: <strong>' + checkedCount + '</strong> / 5 项</div>';
+
+  // Go to daily tracker link
+  html += '<button class="fp-goto" onclick="goToFloatDay()">📅 打开每日打卡 →</button>';
+
+  body.innerHTML = html;
+}
+
+function goToFloatDay() {
+  toggleFloatPanel();
+  // Switch to daily tab
+  document.querySelectorAll('.tab-nav button').forEach(function(b) { b.classList.remove('active'); });
+  var dailyBtn = document.querySelector('.tab-nav button[data-tab="daily"]');
+  if (dailyBtn) dailyBtn.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.remove('active'); });
+  var dailyTab = document.getElementById('tab-daily');
+  if (dailyTab) dailyTab.classList.add('active');
+  renderHeatmap();
+  selectDay(getToday());
+  window.scrollTo({ top: document.getElementById('tab-daily').offsetTop - 120, behavior: 'smooth' });
+}
+
+// ==================== INIT ====================
+// Apply saved start date (or default)
+(function initPlanDates() {
+  var savedStart = getPlanStartDate();
+  if (savedStart !== ORIGINAL_START) {
+    EMBEDDED_DATA.keyDates = generateKeyDates(savedStart);
+    EMBEDDED_DATA.weeklyPlans = generateWeeklyPlans(savedStart);
+    EMBEDDED_DATA.dailyTracker = generateDailyTracker(savedStart);
+  } else {
+    EMBEDDED_DATA.keyDates = EMBEDDED_DATA._templateKeyDates.slice();
+  }
+  document.getElementById('planStartInput').value = savedStart;
+  updatePlanEndHint(savedStart);
+  selectedDay = clampToPlanRange(selectedDay);
+})();
+
+renderDashboard();
+renderHeatmap();
+renderWeeklyPlan();
+renderMockTests();
+selectDay(selectedDay);
+renderFloatPanel();
+
+// ==================== PARTICLE BACKGROUND ====================
+(function() {
+  var canvas = document.getElementById('particleCanvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var maxParticles = 60;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function createParticle() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      size: Math.random() * 1.8 + 0.4,
+      opacity: Math.random() * 0.4 + 0.1
+    };
+  }
+
+  for (var i = 0; i < maxParticles; i++) { particles.push(createParticle()); }
+
+  // Add connection lines between nearby particles
+  function drawConnections() {
+    for (var i = 0; i < particles.length; i++) {
+      for (var j = i + 1; j < particles.length; j++) {
+        var dx = particles[i].x - particles[j].x;
+        var dy = particles[i].y - particles[j].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 140) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = 'rgba(59,130,246,' + (0.06 * (1 - dist / 140)) + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(96,165,250,' + p.opacity + ')';
+      ctx.fill();
+    }
+    drawConnections();
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// ==================== CARD ENTRANCE ANIMATIONS ====================
+(function() {
+  if (!('IntersectionObserver' in window)) return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  function initCards() {
+    document.querySelectorAll('.tab-content.active .card, .tab-content.active .week-card, .tab-content.active .phase-chip, .tab-content.active .score-card, .tab-content.active .material-card, .tab-content.active .stat-item').forEach(function(el) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  }
+
+  // Initial observe
+  setTimeout(initCards, 100);
+
+  // Re-observe on tab switch
+  var tabNav = document.getElementById('tabNav');
+  tabNav.addEventListener('click', function() { setTimeout(initCards, 150); });
+})();
+
+console.log('IELTS Study Plan App ready!');
+console.log('Plan: ' + EMBEDDED_DATA.dailyTracker.length + ' days, ' + EMBEDDED_DATA.weeklyPlans.length + ' weeks');
+console.log('Data persisted in localStorage keys: ielts_daily_logs, ielts_mock_tests, ielts_materials');
+</script>
+
+<!-- ==================== Floating Today Panel ==================== -->
+<button class="float-toggle pulse" id="floatToggle" onclick="toggleFloatPanel()" title="今日任务">📋</button>
+<div class="float-panel hidden" id="floatPanel">
+  <div class="float-panel-header">
+    <h3>📋 今日任务</h3>
+    <button class="float-panel-close" onclick="toggleFloatPanel()">✕</button>
+  </div>
+  <div class="float-panel-body" id="floatPanelBody"></div>
+</div>
+
+</body>
+</html>
